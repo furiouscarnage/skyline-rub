@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>SKYLINE RUN — Parkour 3D</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101827;color:#fff;font-family:system-ui,Arial;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;inset:0;pointer-events:none}.pill{background:#101827dc;border:1px solid #ffffff35;border-radius:12px;padding:7px 10px;font-size:12px;font-weight:800}
+#top{position:absolute;top:env(safe-area-inset-top,8px);left:8px;right:8px;display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+#stats{display:flex;gap:5px;flex-wrap:wrap;max-width:85%}
+#message{position:absolute;top:17%;left:50%;transform:translateX(-50%);text-align:center;min-width:220px;font-weight:900;font-size:clamp(16px,3vw,25px);text-shadow:0 3px 8px #000}
+#help{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:11px;text-align:center;text-shadow:0 2px 5px #000;white-space:nowrap}
+#rotate{display:none;position:fixed;inset:0;background:#101827;z-index:10;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:22px;font-weight:800}
+#touch{position:absolute;inset:0;display:none}#stick{position:absolute;left:22px;bottom:26px;width:112px;height:112px;border-radius:50%;background:#ffffff24;border:2px solid #ffffff70;pointer-events:auto}
+#nub{position:absolute;left:32px;top:32px;width:44px;height:44px;border-radius:50%;background:#ffffffb8}
+#jump{position:absolute;right:24px;bottom:30px;width:82px;height:82px;border-radius:50%;border:2px solid #ffffffaa;background:#079fdbd9;color:white;font-weight:900;pointer-events:auto}
+#restart{pointer-events:auto;border:0;color:white;background:#d84d43;border-radius:10px;padding:8px 10px;font-weight:900}
+#notice{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;max-width:88%;padding:16px 18px;border-radius:14px;background:#17283bf2;border:1px solid #8fc5e6;text-align:center;display:none;pointer-events:auto}
+@media(pointer:coarse){#touch{display:block}#help{bottom:7px;font-size:10px}}
+</style></head><body>
+<div id="game"></div><div id="notice"></div>
+<div id="hud"><div id="top"><div id="stats">
+<div class="pill">🏙️ SKYLINE RUN</div><div class="pill">⏱ <span id="timer">0.0</span>s</div>
+<div class="pill">💎 <span id="gems">0</span>/5</div><div class="pill" id="pad">🎮 Manette : recherche…</div>
+</div><button id="restart">↻</button></div>
+<div id="message">Rejoins le toit vert !</div>
+<div id="help">Manette : stick gauche · A / ✕ : sauter · Start : recommencer</div>
+<div id="touch"><div id="stick"><div id="nub"></div></div><button id="jump">SAUT</button></div></div>
+<div id="rotate">📱 Tourne ton téléphone en paysage pour jouer !</div>
+<script type="module" src="./game.js"></script>
+</body></html>
